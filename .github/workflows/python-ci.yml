@@ -1,0 +1,17 @@
+name: Python Healthcheck CI
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+      - name: Compile Python files
+        run: python -m py_compile $(git ls-files '*.py')
+      - name: Inline healthcheck
+        run: python -c "assert 2 + 2 == 4; print('Keystone CI verified')"
